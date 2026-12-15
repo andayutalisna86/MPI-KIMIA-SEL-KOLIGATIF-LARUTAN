@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Ekspedisi Gunung Koligat: Gim Kimia</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#13313f;font-family:system-ui,-apple-system,sans-serif;color:#2b1a0b;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;background:linear-gradient(#bfe6f2,#f6efd9);overflow:hidden}
+#hud{position:absolute;left:0;top:0;width:1280px;height:64px;background:#3b2412;color:#fff;display:flex;align-items:center;gap:16px;padding:0 18px;z-index:5}
+#hud b.t{font-size:20px;flex:1}.nohud #hud{display:none}.nohud #main{top:0;height:720px}
+#pips{display:flex;gap:8px;align-items:center}.pip{width:40px;height:40px;border-radius:50%;background:#6b4a2e;display:grid;place-items:center;font-weight:700;border:3px solid #a47a50}
+.pip.now{background:#f08c00;border-color:#fff}.pip.dn{background:#2b8a3e;border-color:#b2f2bb}
+#hh{font-size:22px;min-width:90px}#sc{color:#ffd43b;font-size:24px}
+.ib{background:#f4e3c1;border:0;border-radius:10px;font-size:20px;min-width:48px;height:46px;padding:0 10px;font-weight:700;color:#3b2412;cursor:pointer}
+#main{position:absolute;left:0;top:64px;width:1280px;height:656px;padding:20px 28px}
+button{font-family:inherit;cursor:pointer}
+.btn{background:#e8590c;color:#fff;border:0;border-radius:14px;font-size:21px;font-weight:700;padding:14px 30px;min-height:58px;box-shadow:0 4px 0 #a63e07}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a63e07}.btn:disabled{background:#a99;box-shadow:none;cursor:not-allowed}
+.btn.g{background:#2b8a3e;box-shadow:0 4px 0 #1b5e2a}.btn.o{background:#fff;color:#3b2412;box-shadow:0 4px 0 #b79a73;border:3px solid #7a4b1e}
+.sm{background:#fff;border:3px solid #7a4b1e;border-radius:10px;font-size:18px;font-weight:700;min-width:52px;height:48px;color:#3b2412}.sm:disabled{opacity:.3}
+.card{background:#fff8e6;border:4px solid #7a4b1e;border-radius:18px;padding:18px 22px;font-size:18px;line-height:1.5}
+.mis{display:grid;grid-template-columns:390px 1fr;gap:20px;height:100%}.side h2{font-size:25px}.side .ic{font-size:64px}.sub{display:inline-block;background:#e8590c;color:#fff;border-radius:20px;padding:3px 12px;font-weight:700;font-size:15px;margin:6px 0 10px}
+.fm{background:#fff;border:3px dashed #7a4b1e;border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700;font-size:17px;line-height:1.6}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0}#ch{flex:1;overflow:auto;min-height:0}
+.q{font-size:15px;font-weight:700;color:#a63e07;margin-bottom:4px}.q2{font-size:19px;font-weight:700;margin-bottom:12px;line-height:1.45}
+.op{display:block;width:100%;text-align:left;background:#fff;border:3px solid #a47a50;border-radius:12px;padding:12px 16px;margin:8px 0;font-size:18px;min-height:56px;color:#2b1a0b}
+.op b{display:inline-block;background:#7a4b1e;color:#fff;border-radius:50%;width:30px;height:30px;text-align:center;line-height:30px;margin-right:8px}
+.op.sel{border-color:#f08c00;background:#fff0c9}.op.good{background:#d3f9d8;border-color:#2b8a3e}.op.bad{background:#ffe3e3;border-color:#c92a2a}.op:disabled{opacity:.8}
+.fbk{border-radius:14px;padding:12px 18px;font-size:17px;line-height:1.45;display:flex;gap:16px;align-items:center;border:3px solid;animation:pop .3s}
+.fbk>div{flex:1}.fbk.g{background:#d3f9d8;border-color:#2b8a3e}.fbk.b{background:#ffe3e3;border-color:#c92a2a}.fbk .btn{padding:10px 20px;min-height:50px;font-size:18px;flex:none}
+.or{display:flex;align-items:center;gap:10px;background:#fff;border:3px solid #a47a50;border-radius:12px;padding:6px 10px;margin:6px 0}
+.or span{background:#7a4b1e;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-weight:700;flex:none}.or p{flex:1;font-size:17px}
+.or.good{background:#d3f9d8;border-color:#2b8a3e}.or.bad{background:#ffe3e3;border-color:#c92a2a}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sl{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;font-size:26px;font-weight:700;margin:6px 0 12px}
+.sl>div{text-align:center;font-size:13px;color:#6b4a2e}.slot{display:grid;place-items:center;min-width:130px;height:60px;border:3px dashed #7a4b1e;border-radius:12px;background:#fff;font-size:20px;color:#2b1a0b}
+.slot.f{border-style:solid;background:#fff0c9}.slot.good{background:#d3f9d8;border:3px solid #2b8a3e}.slot.bad{background:#ffe3e3;border:3px solid #c92a2a}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.cd{background:#fff;border:3px solid #7a4b1e;border-radius:12px;padding:10px 16px;font-size:19px;font-weight:700;min-height:52px;color:#2b1a0b}.cd.sel{background:#f08c00;color:#fff}.cd.u{opacity:.25}
+#ov{position:absolute;inset:0;background:rgba(30,16,5,.72);display:grid;place-items:center;z-index:9}
+#ov .card{width:640px;text-align:center;animation:pop .35s}#ov h2{font-size:34px;margin:6px 0}#ov .em{font-size:72px}
+.node{position:absolute;width:96px;height:96px;border-radius:50%;border:5px solid #fff;font-size:42px;display:grid;place-items:center;background:#8a8a8a;color:#fff}
+.node.now{background:#f08c00;animation:pulse 1.6s infinite}.node.dn{background:#2b8a3e}
+.nl{position:absolute;width:200px;text-align:center;font-weight:700;font-size:16px;color:#2b1a0b;background:#fff8e6;border:2px solid #7a4b1e;border-radius:10px;padding:3px}
+.pop{position:absolute;right:300px;top:6px;font-size:30px;font-weight:700;color:#ffd43b;z-index:6;animation:fly 1s forwards}
+table{width:100%;border-collapse:collapse;font-size:17px}td,th{border-bottom:2px solid #d9c39b;padding:7px 8px;text-align:left}th{color:#a63e07}
+.bob{animation:bob 2.6s ease-in-out infinite}.shake{animation:shake .4s}.star{display:inline-block;font-size:76px;animation:pop .6s both}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(240,140,0,.35)}}
+@keyframes fly{to{transform:translateY(-40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body class="nohud">
+<div id="stage">
+<div id="hud"><b class="t">🏔️ Ekspedisi Gunung Koligat</b><div id="pips"></div><span id="hh"></span><span>⭐ <b id="sc">0</b></span><button class="ib" id="bm" title="Peta">🗺️</button><button class="ib" id="bq">?</button><button class="ib" id="bs">🔊</button></div>
+<div id="main"></div></div>
+<script>
+const $=s=>document.querySelector(s),f=(x,d=2)=>x.toFixed(d).replace('.',',');
+const shuf=n=>[...Array(n).keys()].sort(()=>Math.random()-.5);
+const G={pts:[0,0,0,0],dn:[0,0,0,0],hl:[0,0,0,0],hr:3,cur:-1,mute:0};
+const tot=()=>G.pts.reduce((a,b)=>a+b,0);
+const MS=[
+{n:'Kamp 1 · Danau Uap',s:'Penurunan Tekanan Uap',ic:'🌫️',st:'Danau pegunungan menyimpan peta harta di balik kabut uap. Penjaga danau memberi tiga teka-teki tentang tekanan uap.',fm:'Xt = n terlarut ÷ n total<br>ΔP = Xt × P°<br>P = P° − ΔP'},
+{n:'Kamp 2 · Jembatan Es',s:'Penurunan Titik Beku',ic:'🧊',st:'Jembatan es akan terbuka bila kamu menyusun langkah menghitung titik beku larutan 12 g urea (Mr 60) dalam 400 g air.',fm:'m = mol ÷ kg pelarut<br>ΔTf = Kf × m × i<br>Kf air = 1,86 · Tf° = 0 °C'},
+{n:'Kamp 3 · Kawah Didih',s:'Kenaikan Titik Didih',ic:'🌋',st:'Empat kuali di kawah mendidih pada suhu berbeda. Pasangkan tiap larutan 1 molal dengan titik didihnya.',fm:'ΔTb = Kb × m × i<br>Kb air = 0,52 · Tb° = 100 °C'},
+{n:'Kamp 4 · Puncak Osmosis',s:'Tekanan Osmotik',ic:'⛰️',st:'Gerbang puncak terbuka bila kamu menyusun rumus tekanan osmotik larutan gula 0,2 M pada 27 °C. Ketuk kartu, lalu ketuk kotak rumus.',fm:'π = M × R × T × i<br>R = 0,082 L·atm/mol·K<br>T (Kelvin) = °C + 273'}];
+/* suara */
+let AC;function snd(t){if(G.mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const sq={ok:[[660,.1],[880,.16]],bad:[[170,.3,'sawtooth']],win:[[523,.12],[659,.12],[784,.12],[1046,.35]]}[t];let at=AC.currentTime;sq.forEach(([fr,d,w])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=w||'sine';o.frequency.value=fr;g.gain.setValueAtTime(.16,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+d);at+=d})}catch(e){}}
+/* HUD */
+function hud(m){document.body.classList.toggle('nohud',m=='open');$('#sc').textContent=tot();$('#hh').textContent=m=='mis'?'❤️'.repeat(G.hr)+'🖤'.repeat(3-G.hr):'';
+ const nx=G.dn.indexOf(0);$('#pips').innerHTML=[0,1,2,3].map(i=>`<div class="pip ${G.dn[i]?'dn':(i==G.cur&&m=='mis')||(i==nx&&m!='mis')?'now':''}">${G.dn[i]?'✔':i+1}</div>`).join('');$('#bs').textContent=G.mute?'🔇':'🔊'}
+function add(i,p){G.pts[i]+=p;hud('mis');const e=document.createElement('div');e.className='pop';e.textContent='+'+p;$('#stage').append(e);setTimeout(()=>e.remove(),1000)}
+function hurt(i){G.hr--;hud('mis');if(G.hr<=0){snd('bad');setTimeout(()=>over(i),1100);return 1}return 0}
+function fb(ok,h,lab,fn){const e=$('#fk');e.className='fbk '+(ok?'g':'b');e.innerHTML=`<div>${ok?'✅':'❌'} ${h}</div>`+(lab?`<button class="btn g" id="nb">${lab}</button>`:'');snd(ok?'ok':'bad');if(lab)$('#nb').onclick=fn}
+function ov(h){const o=document.createElement('div');o.id='ov';o.innerHTML=`<div class="card">${h}</div>`;$('#main').append(o);return o}
+function over(i){const o=ov(`<div class="em">😵</div><h2>Energi habis!</h2><p>Jangan menyerah, penjelajah. Baca lagi petunjuk dan penjelasan, lalu coba ulang misi ini.</p><br><button class="btn" id="r1">🔁 Ulangi Misi</button> <button class="btn o" id="r2">🗺️ Ke Peta</button>`);$('#r1').onclick=()=>misi(i);$('#r2').onclick=peta}
+function win(i){G.dn[i]=1;G.hl[i]=G.hr;hud('mis');snd('win');const all=G.dn.every(x=>x);
+ const o=ov(`<div class="em bob">🚩</div><h2>${MS[i].n} ditaklukkan!</h2><p style="font-size:22px">Skor misi: <b>${G.pts[i]}</b> · Energi tersisa: ${'❤️'.repeat(G.hr)}</p><br><button class="btn g" id="w1">${all?'Lihat Hasil Akhir ▶':'Lanjut ke Peta ▶'}</button>`);$('#w1').onclick=all?hasil:peta}
+/* layar */
+function open_(){G.cur=-1;hud('open');$('#main').innerHTML=`<svg viewBox="0 0 1280 720" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4aa3d1"/><stop offset="1" stop-color="#f9e9b8"/></linearGradient></defs><rect width="1280" height="720" fill="url(#sk)"/><circle cx="1050" cy="130" r="60" fill="#ffd43b"/><path d="M0 720V470L200 300 380 450 600 220 840 460 1010 330 1280 520V720Z" fill="#5f7f8f"/><path d="M600 220l-70 70 40-12 30 26 30-24 40 16z" fill="#fff"/><path d="M200 300l-50 50 30-8 20 16 20-14 25 10z" fill="#fff"/><path d="M0 720V600L260 520 560 610 900 530 1280 620V720Z" fill="#3f7d3a"/><path d="M120 650Q400 560 640 620T1100 560" fill="none" stroke="#f08c00" stroke-width="8" stroke-dasharray="18 14"/><g font-size="46"><text x="150" y="670" class="bob">🚩</text><text x="520" y="640">🚩</text><text x="860" y="590">🚩</text><text x="1090" y="565">🏁</text></g></svg>
+ <div style="position:absolute;left:70px;top:90px;width:700px"><div class="card" style="background:rgba(255,248,230,.95)"><div style="font-size:20px;font-weight:700;color:#a63e07">Gim Edukasi Kimia · Petualangan</div><h1 style="font-size:58px;line-height:1.05;margin:8px 0">Ekspedisi<br>Gunung Koligat</h1><p style="font-size:21px">Taklukkan 4 kamp dengan rumus sifat koligatif larutan dan temukan harta di puncak!</p><div style="margin:12px 0;font-weight:700">Kimia · Fase F / Kelas XII · Sifat Koligatif Larutan</div><button class="btn" id="a1" style="font-size:26px">▶ Mulai Petualangan</button> <button class="btn o" id="a2">📜 Cara Bermain</button></div></div><div class="bob" style="position:absolute;right:140px;top:300px;font-size:110px">🧭</div>`;
+ $('#a1').onclick=instr;$('#a2').onclick=instr}
+const INS=`<ol style="padding-left:26px;font-size:19px;line-height:1.65"><li><b>4 kamp</b> menunggumu: tekanan uap, titik beku, titik didih, dan tekanan osmotik.</li><li>Tiap misi memberi <b>3 energi ❤️</b>. Jawaban salah mengurangi energi. Energi habis = misi gagal, ulangi dari awal.</li><li>Jawaban benar pada percobaan pertama bernilai poin terbesar. Semua jawaban dilengkapi penjelasan.</li><li>Ketuk <b>kamp di peta</b> atau tombol Mulai untuk berangkat. Ketuk 🗺️ untuk kembali ke peta dan 🔊 untuk suara.</li><li>Skor maksimum <b>1200</b>: kumpulkan bintang untuk gelar petualang.</li></ol>`;
+function instr(){G.cur=-1;hud('ins');$('#main').innerHTML=`<div class="card" style="height:100%;display:flex;gap:26px;align-items:center"><div style="font-size:120px" class="bob">🧗</div><div style="flex:1"><h2 style="font-size:34px">Cara Bermain</h2><p style="font-size:20px;margin:6px 0">Kamu adalah Kia, penjelajah kimia. Peta harta Gunung Koligat hanya terbaca bila kamu menaklukkan semua kamp.</p>${INS}<button class="btn" id="go">Berangkat! ▶</button></div></div>`;$('#go').onclick=peta}
+function peta(){G.cur=-1;hud('map');const nx=G.dn.indexOf(0),P=[[110,430],[400,290],[690,400],[980,190]];
+ $('#main').innerHTML=`<svg viewBox="0 0 1280 656" style="position:absolute;inset:0;width:100%;height:100%"><rect width="1280" height="656" fill="#dff1e0"/><path d="M0 656V420L260 250 470 420 700 200 940 400 1120 250 1280 380V656Z" fill="#b9cdb4"/><polyline points="${P.map(p=>(p[0]+48)+','+(p[1]+48)).join(' ')}" fill="none" stroke="#7a4b1e" stroke-width="8" stroke-dasharray="20 14"/></svg>
+ <div class="card" style="position:absolute;left:28px;top:16px;width:520px;padding:10px 18px"><b>🗺️ Peta Ekspedisi</b><br>${nx<0?'Semua kamp sudah ditaklukkan!':'Ketuk kamp yang menyala untuk memulai misi.'}</div>
+ ${P.map((p,i)=>`<button class="node ${G.dn[i]?'dn':i==nx?'now':''}" style="left:${p[0]}px;top:${p[1]}px" data-i="${i}">${G.dn[i]?'✔':i==nx?MS[i].ic:'🔒'}</button><div class="nl" style="left:${p[0]-52}px;top:${p[1]+104}px">${MS[i].n}<br><small>${MS[i].s}</small></div>`).join('')}
+ ${nx>=0?`<div class="bob" style="position:absolute;left:${P[nx][0]+20}px;top:${P[nx][1]-56}px;font-size:48px">🧗</div>`:''}
+ <div class="card" id="pm" style="position:absolute;left:28px;bottom:16px;width:560px;padding:10px 18px">${nx>=0?'Misi berikutnya: <b>'+MS[nx].s+'</b>':''}</div>
+ <button class="btn" id="st" style="position:absolute;right:28px;bottom:16px">${nx<0?'Lihat Hasil Akhir ▶':'Mulai Misi '+(nx+1)+' ▶'}</button>`;
+ $('#main').querySelectorAll('.node').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i==nx)misi(i);else{snd('bad');$('#pm').innerHTML=G.dn[i]?`${MS[i].n} sudah ditaklukkan (skor ${G.pts[i]}). Ulangi dari menu Skor Akhir.`:'🔒 Taklukkan kamp sebelumnya terlebih dahulu.'}});
+ $('#st').onclick=()=>nx<0?hasil():misi(nx)}
+function misi(i){G.cur=i;G.hr=3;G.pts[i]=0;G.dn[i]=0;const m=MS[i];hud('mis');
+ $('#main').innerHTML=`<div class="mis"><div class="card side"><div class="ic bob">${m.ic}</div><h2>${m.n}</h2><div class="sub">${m.s}</div><p>${m.st}</p><div class="fm">🎒 Bekal rumus<br>${m.fm}</div></div><div class="col"><div class="card" id="ch"></div><div id="fk"></div></div></div>`;[m1,m2,m3,m4][i]($('#ch'),i)}
+/* misi 1: pilihan jawaban */
+const Q1=[{q:'Penjaga melarutkan 36 g glukosa (Mr 180) dalam 90 g air (Mr 18). P° air = 24 mmHg. Berapakah penurunan tekanan uap (ΔP)?',o:['0,92 mmHg','0,19 mmHg','4,80 mmHg','23,08 mmHg'],y:'n glukosa = 0,2 mol, n air = 5 mol, Xt = 0,2 ÷ 5,2 = 0,0385. ΔP = 0,0385 × 24 ≈ 0,92 mmHg.',w:['','Terlalu kecil. Xt harus dikalikan P° (24 mmHg).','Itu n terlarut × P°. Gunakan fraksi mol Xt = n terlarut ÷ n total.','23,08 mmHg adalah tekanan uap larutan (P), bukan penurunannya.']},
+{q:'Berapakah tekanan uap larutan tersebut (P)?',o:['23,08 mmHg','0,92 mmHg','24,92 mmHg','4,80 mmHg'],y:'P = P° − ΔP = 24 − 0,92 = 23,08 mmHg, lebih rendah daripada air murni.',w:['','0,92 mmHg adalah ΔP, bukan P.','Tekanan uap larutan tidak mungkin melebihi pelarut murni. ΔP dikurangkan.','Hitung ΔP = Xt × P° dahulu, lalu P = P° − ΔP.']},
+{q:'Danau A berisi 0,2 mol glukosa, danau B berisi 0,2 mol NaCl, masing-masing dalam 5 mol air. Danau mana yang tekanan uapnya lebih rendah?',o:['Danau B (NaCl)','Danau A (glukosa)','Sama, karena molnya sama','Tidak dapat ditentukan'],y:'NaCl terion menjadi Na⁺ + Cl⁻ (i = 2), partikel terlarut 0,4 mol. Xt lebih besar, ΔP lebih besar, sehingga P lebih rendah.',w:['','Glukosa tidak terion; partikelnya lebih sedikit sehingga ΔP lebih kecil.','Sifat koligatif bergantung pada jumlah partikel, bukan jumlah mol zat saja.','Bisa ditentukan: bandingkan partikel efektif (mol × i).']}];
+function m1(b,i){let k=0;const ask=()=>{const q=Q1[k];let t=0;$('#fk').innerHTML='';$('#fk').className='';
+ b.innerHTML=`<div class="q">Teka-teki ${k+1} dari 3</div><div class="q2">${q.q}</div><div id="op"></div>`;
+ shuf(4).forEach((j,p)=>{const e=document.createElement('button');e.className='op';e.innerHTML=`<b>${'ABCD'[p]}</b>${q.o[j]}`;
+  e.onclick=()=>{if(e.disabled)return;if(j==q.c){const pt=[100,50,20][Math.min(t,2)];add(i,pt);e.classList.add('good');b.querySelectorAll('.op').forEach(x=>x.disabled=true);fb(1,`<b>Benar! +${pt}</b> ${q.y}`,k<2?'Berikutnya ▶':'Selesai ▶',()=>{if(++k>=3)win(i);else ask()})}
+  else{t++;e.disabled=true;e.classList.add('bad','shake');hurt(i);fb(0,`<b>Belum tepat.</b> ${q.w[j]} Coba pilihan lain.`)}};$('#op').append(e)})};ask()}
+/* misi 2: mengurutkan */
+function m2(b,i){const st=[{t:'Hitung mol urea: n = 12 ÷ 60 = 0,2 mol',h:'mulailah dari data massa zat terlarut.'},{t:'Hitung molalitas: m = 0,2 ÷ 0,4 kg = 0,5 mol/kg',h:'molalitas memerlukan mol dan massa pelarut dalam kg.'},{t:'Tentukan i: urea nonelektrolit, i = 1',h:'tentukan faktor i sebelum memakai rumus ΔTf.'},{t:'Hitung ΔTf = 1,86 × 0,5 × 1 = 0,93 °C',h:'rumus ΔTf butuh m dan i terlebih dahulu.'},{t:'Hitung Tf larutan = 0 − 0,93 = −0,93 °C',h:'langkah terakhir menjawab titik beku larutan.'}];
+ let a=shuf(5),w=0;if(a.every((v,p)=>v==p))a.reverse();const gd=(v,p)=>v==p||((p==1||p==2)&&(v==1||v==2));
+ const draw=r=>{b.innerHTML='<div class="q">Susun jembatan: urutkan langkah</div><div class="q2">Urutkan langkah menentukan titik beku dari yang pertama sampai terakhir (▲ ▼):</div>'+a.map((v,p)=>`<div class="or ${r?(gd(v,p)?'good':'bad'):''}"><span>${p+1}</span><p>${st[v].t}</p><button class="sm" data-p="${p}" data-d="-1" ${p?'':'disabled'}>▲</button><button class="sm" data-p="${p}" data-d="1" ${p<4?'':'disabled'}>▼</button></div>`).join('')+'<button class="btn" id="ck" style="margin-top:6px">Periksa urutan</button>';
+  b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{const p=+x.dataset.p,d=+x.dataset.d;[a[p],a[p+d]]=[a[p+d],a[p]];draw()});
+  $('#ck').onclick=()=>{const bad=a.findIndex((v,p)=>!gd(v,p));draw(1);if(bad<0){const pt=Math.max(100,300-100*w);add(i,pt);b.querySelectorAll('button').forEach(x=>x.disabled=true);fb(1,`<b>Jembatan es terbuka! +${pt}</b> ΔTf = 1,86 × 0,5 × 1 = 0,93 °C, jadi Tf larutan = −0,93 °C.`,'Selesai ▶',()=>win(i))}else{w++;hurt(i);fb(0,`<b>Langkah merah belum tepat.</b> Petunjuk untuk posisi ke-${bad+1}: ${st[bad].h}`)}}};draw()}
+/* misi 3: menjodohkan */
+function m3(b,i){const pr=[{a:'Air murni',b:'100,00 °C',y:'Tanpa zat terlarut, ΔTb = 0.'},{a:'Glukosa 1 molal (i = 1)',b:'100,52 °C',y:'ΔTb = 0,52 × 1 × 1 = 0,52 °C.'},{a:'NaCl 1 molal (i = 2)',b:'101,04 °C',y:'ΔTb = 0,52 × 1 × 2 = 1,04 °C.'},{a:'CaCl₂ 1 molal (i = 3)',b:'101,56 °C',y:'ΔTb = 0,52 × 1 × 3 = 1,56 °C.'}];
+ let sel=-1,n=0;const er=[0,0,0,0],L=[];
+ b.innerHTML='<div class="q">Pasangkan kuali dengan suhunya</div><div class="q2">Ketuk larutan di kiri, lalu ketuk titik didihnya di kanan.</div><div class="mt"><div id="ml"></div><div id="mr"></div></div>';
+ pr.forEach((p,k)=>{const e=document.createElement('button');e.className='op';e.textContent=p.a;e.onclick=()=>{if(e.dataset.ok)return;L.forEach(x=>x.classList.remove('sel'));e.classList.add('sel');sel=k};$('#ml').append(e);L[k]=e});
+ shuf(4).forEach(k=>{const e=document.createElement('button');e.className='op';e.textContent=pr[k].b;e.onclick=()=>{if(e.dataset.ok)return;if(sel<0){fb(0,'Pilih dulu satu larutan di kolom kiri.');return}
+  if(sel==k){const pt=er[k]?35:75;add(i,pt);e.dataset.ok=L[k].dataset.ok=1;e.classList.add('good');L[k].classList.remove('sel');L[k].classList.add('good');sel=-1;n++;fb(1,`<b>Cocok! +${pt}</b> ${pr[k].y}`,n==4?'Selesai ▶':'',n==4?()=>win(i):0)}
+  else{er[sel]=1;e.classList.add('bad','shake');setTimeout(()=>e.classList.remove('bad','shake'),600);hurt(i);fb(0,`<b>Belum cocok.</b> Hitung ΔTb = Kb × m × i untuk "${pr[sel].a}", lalu cocokkan.`)}};$('#mr').append(e)})}
+/* misi 4: menyusun rumus */
+function m4(b,i){const C=[{t:'0,2 M',k:'M',ok:1},{t:'2 M',k:'M',w:'Konsentrasi larutan gula adalah 0,2 M, bukan 2 M.'},{t:'0,082',k:'R',ok:1},{t:'8,314',k:'R',w:'R = 8,314 dipakai untuk satuan joule; untuk tekanan atm dipakai 0,082.'},{t:'27 °C',k:'T',w:'T harus dalam Kelvin: 27 + 273 = 300 K.'},{t:'300 K',k:'T',ok:1},{t:'i = 1',k:'i',ok:1},{t:'i = 2',k:'i',w:'Gula (sukrosa) nonelektrolit, tidak terion, sehingga i = 1.'}],SK=['M','R','T','i'],LB=['M (mol/L)','R','T (K)','i'];
+ let sl=[-1,-1,-1,-1],se=-1,w=0,res=null;
+ const draw=()=>{b.innerHTML=`<div class="q">Susun rumus gerbang</div><div class="q2">Larutan gula 0,2 M pada 27 °C. Pilih kartu yang tepat untuk tiap besaran.</div><div class="sl">π = ${sl.map((c,k)=>`${k?'×':''}<div><button class="slot ${c>=0?'f':''} ${res?(res[k]?'good':'bad'):''}" data-s="${k}">${c>=0?C[c].t:'?'}</button>${LB[k]}</div>`).join('')}</div><div class="pool">${C.map((c,k)=>`<button class="cd ${sl.includes(k)?'u':''} ${se==k?'sel':''}" data-c="${k}">${c.t}</button>`).join('')}</div><button class="btn" id="ck" ${sl.includes(-1)?'disabled':''}>Periksa rumus</button>`;
+  b.querySelectorAll('.cd').forEach(x=>x.onclick=()=>{const k=+x.dataset.c;if(sl.includes(k))return;se=se==k?-1:k;draw()});
+  b.querySelectorAll('.slot').forEach(x=>x.onclick=()=>{const k=+x.dataset.s;if(sl[k]>=0){sl[k]=-1;res=null}else if(se>=0){sl[k]=se;se=-1;res=null}draw()});
+  $('#ck').onclick=()=>{res=sl.map((c,k)=>C[c].ok&&C[c].k==SK[k]);if(res.every(x=>x)){const pt=Math.max(100,300-100*w);add(i,pt);draw();b.querySelectorAll('button').forEach(x=>x.disabled=true);fb(1,`<b>Gerbang puncak terbuka! +${pt}</b> π = 0,2 × 0,082 × 300 × 1 = 4,92 atm.`,'Selesai ▶',()=>win(i))}
+   else{w++;const k=res.indexOf(false),c=C[sl[k]];draw();hurt(i);fb(0,`<b>Kotak merah belum tepat.</b> ${c.k!=SK[k]?'Kartu "'+c.t+'" bukan nilai untuk '+LB[k]+'.':c.w}`)}}};draw()}
+/* hasil */
+function hasil(){G.cur=-1;hud('res');const t=tot(),s=t>=1000?3:t>=700?2:1,r=['Pendaki Pemula 🥉','Penjelajah Handal 🥈','Penakluk Gunung Koligat 🏆'][s-1];snd('win');
+ $('#main').innerHTML=`<div class="card" style="height:100%;text-align:center;padding-top:30px"><div style="font-size:26px;font-weight:700;color:#a63e07">Hasil Akhir Ekspedisi</div><div style="margin:10px 0">${[1,2,3].map(k=>`<span class="star" style="animation-delay:${k*.25}s;${k>s?'filter:grayscale(1);opacity:.35':''}">⭐</span>`).join('')}</div><h1 style="font-size:46px">${r}</h1><p style="font-size:21px;max-width:900px;margin:12px auto">${s==3?'Kamu sampai di puncak dan menemukan harta Gunung Koligat! Kamu mahir menentukan penurunan tekanan uap, penurunan titik beku, kenaikan titik didih, dan tekanan osmotik.':s==2?'Kamu tiba di puncak dengan selamat. Tinjau kembali kamp yang skornya rendah agar petamu makin lengkap.':'Kamu berhasil menyelesaikan ekspedisi. Ulangi misi yang sulit untuk memahami rumusnya lebih dalam.'}</p><p style="font-size:30px;font-weight:700">Total skor: ${t} / 1200</p><br><button class="btn" id="n1">Lihat Skor Akhir ▶</button></div>`;$('#n1').onclick=skor}
+function skor(){G.cur=-1;hud('res');const t=tot();
+ $('#main').innerHTML=`<div class="card" style="height:100%;overflow:auto"><h2 style="font-size:30px">🏅 Skor Akhir: <span style="color:#e8590c">${t}</span> / 1200</h2><table><tr><th>Kamp</th><th>Subunit</th><th>Skor</th><th>Energi sisa</th><th>Saran</th></tr>${MS.map((m,i)=>`<tr><td>${m.ic} ${m.n.split('·')[0]}</td><td>${m.s}</td><td><b>${G.pts[i]}</b> / 300</td><td>${'❤️'.repeat(G.hl[i])||'—'}</td><td>${G.pts[i]<250?`<button class="sm" data-i="${i}" style="min-width:150px;font-size:15px">🔁 Ulangi misi</button>`:'Sangat baik ✔'}</td></tr>`).join('')}</table><p style="margin:14px 0;font-size:17px">Skor tiap misi maksimum 300. Skor lebih rendah berarti ada jawaban yang salah atau percobaan berulang. Ulangi misi untuk memperbaiki pemahamanmu.</p><button class="btn" id="n2">🔄 Main Lagi dari Awal</button></div>`;
+ $('#main').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>misi(+b.dataset.i));$('#n2').onclick=()=>{for(let k=0;k<4;k++){G.pts[k]=G.dn[k]=G.hl[k]=0}open_()}}
+/* kontrol */
+$('#bm').onclick=peta;$('#bq').onclick=()=>{const o=ov(`<h2>Cara Bermain</h2>${INS.replace(/font-size:19px/,'font-size:16px;text-align:left')}<button class="btn" id="cl">Tutup</button>`);$('#cl').onclick=()=>o.remove()};
+$('#bs').onclick=()=>{G.mute=!G.mute;hud(G.cur>=0?'mis':'x')};
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720)||1;$('#stage').style.transform=`translate(${(innerWidth-1280*k)/2}px,${(innerHeight-720*k)/2}px) scale(${k})`}
+addEventListener('resize',fit);fit();open_();
+</script></body></html>
